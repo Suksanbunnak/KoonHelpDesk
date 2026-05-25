@@ -1,0 +1,92 @@
+/* ============================================================
+   index.css — Tailwind CSS v4 + Green Light Theme (Helpdesk) */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* --- กำหนด theme สีเขียว + Light mode --- */
+@theme {
+  /* ฟอนต์หลัก — Prompt */
+  --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
+
+  /* สีพื้นหลัง (Light) */
+  --color-bg-primary: #F8FAFC;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F1F5F9;
+  --color-bg-input: #F8FAFC;
+
+  /* สีข้อความ */
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+
+  /* สี Accent — เขียว LINE */
+  --color-accent: #00C300;
+  --color-accent-blue: #0EA5E9;
+
+  /* สีสถานะ */
+  --color-status-open: #F59E0B;
+  --color-status-progress: #3B82F6;
+  --color-status-resolved: #10B981;
+  --color-status-closed: #64748B;
+
+  /* สีระดับความสำคัญ */
+  --color-priority-low: #14B8A6;
+  --color-priority-medium: #F59E0B;
+  --color-priority-high: #F97316;
+  --color-priority-critical: #EF4444;
+
+  /* ขนาดมุมโค้ง */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Keyframes */
+  --animate-fade-in: fade-in 0.4s cubic-bezier(0, 0, 0.2, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.3s ease forwards;
+  --animate-scale-in: scale-in 0.25s ease forwards;
+  --animate-slide-up: slide-up 0.3s ease forwards;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* --- ตั้งค่าฐาน body — light theme, ฟอนต์ Prompt --- */
+body {
+  @apply bg-slate-50 text-slate-800 font-sans antialiased;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: radial-gradient(ellipse at top right, #ecfdf5 0%, #f8fafc 50%, rgba(236, 253, 245, 0.3) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* --- Button hover effect --- */
+.btn-hover {
+  transition: all 0.2s ease;
+}
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
+}
